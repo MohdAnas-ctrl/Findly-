@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Findly — Smart Shopping</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--surf:#fffefb;--ink:#17262b;--mute:#5f7076;--line:#e1ddd2;--acc:#0e6655;--acc-ink:#fff;--warn:#b4531a;--good:#1d7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1d;--surf:#1b2529;--ink:#e8eeee;--mute:#93a4a8;--line:#2b383d;--acc:#4cc2ab;--acc-ink:#0b1c18;--warn:#f0a36b;--good:#6fd59c;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px}
+header h1{font-size:1.25rem;flex:1}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;font-weight:600}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1000px;margin:0 auto;padding:16px 14px 80px}
+.hero h2{font-size:clamp(1.7rem,6vw,2.6rem);max-width:16ch}
+.hero p{color:var(--mute);max-width:46ch;margin:.5rem 0 1rem}
+.search{display:flex;gap:8px}
+.search input,.filters select,.filters input[type=number]{flex:1;min-width:0;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;align-items:center;color:var(--mute);font-size:.9rem}
+.filters select,.filters input[type=number]{flex:0 1 130px;padding:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:.85rem;color:var(--mute)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:110px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px;font-size:2.4rem}
+.thumb small{font-size:.8rem;font-weight:700;background:var(--surf);border-radius:999px;padding:2px 9px;color:var(--ink)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:1.1rem}
+.meta{color:var(--mute);font-size:.85rem}
+.price{font-weight:700;font-size:1.1rem}
+.pc{font-size:.88rem;display:grid;gap:2px}
+.pc .p{color:var(--good)}.pc .c{color:var(--warn)}
+.fit{font-size:.85rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+.vars{display:flex;gap:6px;flex-wrap:wrap}
+.vars button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 9px;font-size:.85rem}
+.vars button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.vars button:disabled{text-decoration:line-through;opacity:.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.stock{font-size:.82rem;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 16px rgba(0,0,0,.25);padding:12px 18px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surf);border-left:1px solid var(--line);z-index:20;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow-y:auto;padding:12px 14px}
+.df{padding:12px 14px;border-top:1px solid var(--line)}
+.li{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.msg{margin:8px 0;padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-wrap;font-size:.95rem}
+.msg.u{background:var(--acc);color:var(--acc-ink);margin-left:auto}
+.msg.a{background:var(--bg);border:1px solid var(--line)}
+.tool{font-size:.78rem;color:var(--mute);font-family:ui-monospace,Menlo,monospace;margin:4px 0}
+.chat{display:flex;gap:8px}
+.chat input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font:inherit}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;z-index:30;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:19;display:none}
+.scrim.on{display:block}
+header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+header h1{font-size:1.4rem;letter-spacing:-.01em}
+.hero{padding:22px 18px;margin-bottom:16px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 60%),var(--surf)}
+.hero h2{letter-spacing:-.02em}
+.search input{border-radius:999px;padding:13px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.search .btn{padding:0 22px}
+.chip{cursor:pointer;transition:background .15s,color .15s}
+.chip:hover{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.card{border-radius:18px;transition:transform .18s,box-shadow .18s;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,40,40,.14)}
+.thumb{height:128px;font-size:3.2rem;align-items:center;background-image:radial-gradient(circle at 80% 20%,rgba(255,255,255,.55),transparent 55%)}
+.thumb small{align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.price{font-variant-numeric:tabular-nums;font-size:1.2rem}
+.pc span{padding-left:2px}
+.vars button{border-radius:999px;min-width:38px}
+.btn{transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.96)}
+.btn.pri:hover{filter:brightness(1.1)}
+.drawer{box-shadow:-12px 0 40px rgba(0,0,0,.18);border-radius:20px 0 0 20px}
+.msg{line-height:1.45}
+@media (prefers-reduced-motion:reduce){.drawer,.card,.btn{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Findly</h1>
+  <button class="btn" id="ordersBtn">Orders</button>
+  <button class="btn pri" id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+</header>
+<main>
+  <section class="hero">
+    <h2>Search the way you talk.</h2>
+    <p>Describe what you need. Results match meaning, then respect your price and stock filters.</p>
+    <div class="search"><input id="q" type="search" placeholder="breathable shirt for hot summer weather under 1500" aria-label="Search products"><button class="btn pri" id="go">Search</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="filters">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <input id="max" type="number" min="0" step="100" placeholder="Max ₹" aria-label="Maximum price in rupees">
+      <label><input type="checkbox" id="stock" checked> In stock only</label>
+    </div>
+  </section>
+  <div id="status" class="meta" style="margin-bottom:10px"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<button class="btn pri fab" id="aiBtn">Ask Copilot</button>
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cartD" aria-label="Shopping cart">
+  <div class="dh"><h2 style="font-size:1.2rem">Your cart</h2><button class="btn" data-close>Close</button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df"><div class="row" style="margin:0 0 8px"><strong>Total</strong><strong id="total">₹0</strong></div><button class="btn pri" id="place" style="width:100%">Place demo order</button></div>
+</aside>
+
+<aside class="drawer" id="ordD" aria-label="Orders">
+  <div class="dh"><h2 style="font-size:1.2rem">Your orders</h2><button class="btn" data-close>Close</button></div>
+  <div class="db" id="ordBody"></div>
+</aside>
+
+<aside class="drawer" id="aiD" aria-label="Shopping Copilot">
+  <div class="dh"><h2 style="font-size:1.2rem">Shopping Copilot</h2><button class="btn" data-close>Close</button></div>
+  <div class="db" id="log"></div>
+  <div class="df">
+    <div class="chips" style="margin:0 0 8px"><button class="chip" data-ask="Find a laptop-friendly anti-glare monitor">Anti-glare monitor</button><button class="chip" data-ask="Add the linen shirt in M to my cart">Add linen shirt (M)</button><button class="chip" data-ask="Where is order ORD-1042?">Order ORD-1042</button></div>
+    <div class="chat"><input id="ai" placeholder="Ask about products, stock, orders…" aria-label="Message the Copilot"><button class="btn pri" id="send">Send</button></div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,t:"Airy Linen Shirt",b:"Weave & Co",c:"Apparel",e:"👕",bg:"#cfe6df",d:"Lightweight linen shirt that stays cool in heat and humidity.",tags:"breathable shirt summer hot weather cool linen cotton casual",pros:["Very breathable in 35°C heat","Dries fast"],cons:["Creases easily"],fit:"True to size; wear untucked for warm days.",v:[["LNS-M","M","Sky",1299,8],["LNS-L","L","Sky",1299,3],["LNS-XL","XL","Sky",1399,0]]},
+{id:2,t:"Pique Cotton Polo",b:"Weave & Co",c:"Apparel",e:"👔",bg:"#e8dcc8",d:"Everyday cotton polo with a soft collar.",tags:"shirt polo cotton casual office summer",pros:["Soft after washing","Holds shape"],cons:["Warmer than linen"],fit:"Slightly slim; size up for a relaxed fit.",v:[["POL-M","M","Navy",899,12],["POL-L","L","Navy",899,6]]},
+{id:3,t:"Denim Trucker Jacket",b:"Indigo Mill",c:"Apparel",e:"🧥",bg:"#c9d3e6",d:"Heavy denim jacket for cool evenings and winter layering.",tags:"jacket denim winter cold layer warm",pros:["Sturdy stitching","Layers well"],cons:["Stiff at first"],fit:"Roomy shoulders; fits over a hoodie.",v:[["DNJ-M","M","Indigo",2799,4],["DNJ-L","L","Indigo",2799,5]]},
+{id:4,t:"CloudRun Running Shoes",b:"Stride",c:"Footwear",e:"👟",bg:"#f1d5cf",d:"Cushioned road running shoes with a mesh upper.",tags:"shoes running sport gym jogging cushion",pros:["Light and bouncy","Breathable mesh"],cons:["Narrow for wide feet"],fit:"Runs half a size small; consider sizing up.",v:[["CRS-8","8","Coral",2999,5],["CRS-9","9","Coral",2999,2],["CRS-10","10","Coral",2999,7]]},
+{id:5,t:"TrailEase Sneakers",b:"Stride",c:"Footwear",e:"🥾",bg:"#dfe3c4",d:"Casual sneakers with a wide toe box for long walking days.",tags:"shoes sneakers walking comfort wide trail casual",pros:["Roomy toe box","Grippy sole"],cons:["Bulky look"],fit:"Good for wide feet; true to size.",v:[["TES-8","8","Olive",2499,6],["TES-9","9","Olive",2499,0],["TES-10","10","Olive",2499,4]]},
+{id:6,t:"ClearView 24 Monitor",b:"Pixelon",c:"Electronics",e:"🖥️",bg:"#d4dde0",d:"24-inch IPS monitor with matte anti-glare coating.",tags:"monitor display screen anti glare office laptop desk work",pros:["Zero monitor glare","Accurate colour"],cons:["Basic stand"],fit:"Great for bright rooms and long work sessions.",v:[["MON-24","24in","Black",11999,5]]},
+{id:7,t:"SilentTap Wireless Mouse",b:"Pixelon",c:"Electronics",e:"🖱️",bg:"#e0d6e8",d:"Quiet-click wireless mouse with 12-month battery.",tags:"mouse wireless office laptop desk quiet",pros:["Silent clicks","Long battery"],cons:["Small for large hands"],fit:"Best for small to medium hands.",v:[["MSE-G","Std","Graphite",799,20]]},
+{id:8,t:"Hush ANC Headphones",b:"Pixelon",c:"Electronics",e:"🎧",bg:"#d6d9ee",d:"Over-ear noise-cancelling headphones for commutes and focus.",tags:"headphones audio music noise cancelling travel focus",pros:["Strong noise cancelling","30h battery"],cons:["Clamp feels tight at first"],fit:"Fits medium heads; pads soften after a week.",v:[["HSH-B","Std","Black",4999,9]]},
+{id:9,t:"Steel Chill Bottle",b:"Hearth",c:"Home",e:"🧴",bg:"#cfe3ea",d:"Insulated stainless steel bottle, cold for 24 hours.",tags:"bottle water insulated steel summer hot hydration gym",pros:["Keeps drinks icy all day","Leak-proof"],cons:["Dents if dropped"],fit:"750 ml fits most cup holders.",v:[["BTL-75","750ml","Teal",699,30]]},
+{id:10,t:"GripFlow Yoga Mat",b:"Hearth",c:"Fitness",e:"🧘",bg:"#e6d3da",d:"6 mm non-slip yoga mat with carry strap.",tags:"yoga mat fitness exercise gym home workout",pros:["Non-slip even when sweaty","Good cushioning"],cons:["Slight rubber smell"],fit:"Standard 183 cm length.",v:[["YGM-P","6mm","Plum",1199,0]]}];
+const SYN={hot:"summer cool breathable heat",summer:"hot cool breathable linen",breathable:"cool airy summer",cool:"summer breathable",cold:"winter warm jacket",winter:"cold warm jacket",glare:"matte anti display monitor",screen:"monitor display",wide:"roomy comfort",roomy:"wide comfort",run:"running shoes",jog:"running shoes",exercise:"yoga fitness gym",workout:"yoga fitness gym",music:"headphones audio",commute:"headphones noise travel"};
+const STOP=new Set("a an the for to of in on with and or under below me my some i want need find looking something that is are rs inr please".split(" "));
+let cart={},orders=[{n:"ORD-1042",status:"Shipped",total:3798,items:["1× Airy Linen Shirt (LNS-L)","1× SilentTap Wireless Mouse (MSE-G)"]}],pick={},nextOrd=1043,lastQ="";
+const $=s=>document.querySelector(s),inr=n=>"₹"+n.toLocaleString("en-IN");
+const vOf=sku=>{for(const p of P){const v=p.v.find(x=>x[0]===sku);if(v)return{p,v}}};
+P.forEach(p=>p.x=(p.t+" "+p.c+" "+p.b+" "+p.d+" "+p.tags+" "+p.pros.join(" ")+" "+p.fit).toLowerCase());
+const text=p=>p.x;
+
+function search(q,o={}){
+  let max=o.max||null;const m=q.toLowerCase().match(/(?:under|below|less than|within|<)\s*(?:rs\.?|₹|inr)?\s*(\d[\d,]*)/);
+  if(m&&!max)max=+m[1].replace(/,/g,"");
+  const toks=q.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w)&&!/^\d+$/.test(w));
+  const ex=new Set(toks);toks.forEach(w=>(SYN[w]||"").split(" ").forEach(s=>s&&ex.add(s)));
+  const out=[];
+  for(const p of P){
+    const tx=text(p);let s=0;
+    ex.forEach(w=>{if(tx.includes(w))s+=toks.includes(w)?2:1});
+    const sim=toks.length?Math.min(.99,s/(toks.length*2+2)):.5;
+    if(toks.length&&s===0)continue;
+    if(o.cat&&p.c!==o.cat)continue;
+    const vs=p.v.filter(v=>(!max||v[3]<=max)&&(!o.stock||v[4]>0));
+    if(!vs.length)continue;
+    out.push({p,vs,sim});
+  }
+  return out.sort((a,b)=>b.sim-a.sim);
+}
+
+function render(){
+  const q=$("#q").value.trim(),r=search(q,{cat:$("#cat").value,max:+$("#max").value||null,stock:$("#stock").checked});
+  $("#status").textContent=q?`${r.length} match${r.length===1?"":"es"} ranked by meaning`:`${r.length} products`;
+  $("#grid").innerHTML=r.length?r.map(({p,vs,sim})=>{
+    const sel=vs.find(v=>v[0]===pick[p.id])||vs.find(v=>v[4]>0)||vs[0];pick[p.id]=sel[0];
+    return `<article class="card"><div class="thumb" style="background:${p.bg}"><span aria-hidden="true">${p.e}</span>${q?`<small>${Math.round(sim*100)}% match</small>`:""}</div><div class="body">
+    <div><h3>${p.t}</h3><div class="meta">${p.b} · ${p.c}</div></div>
+    <div class="pc">${p.pros.map(x=>`<span class="p">+ ${x}</span>`).join("")}${p.cons.map(x=>`<span class="c">− ${x}</span>`).join("")}</div>
+    <div class="fit">${p.fit}</div>
+    <div class="vars">${vs.map(v=>`<button data-pv="${p.id}|${v[0]}" aria-pressed="${v[0]===sel[0]}" ${v[4]?"":"disabled"}>${v[1]}</button>`).join("")}</div>
+    <div class="row"><div><div class="price">${inr(sel[3])}</div><div class="stock">${sel[4]?sel[4]+" in stock":"Out of stock"}</div></div><button class="btn pri" data-add="${sel[0]}" ${sel[4]?"":"disabled"}>Add to cart</button></div></div></article>`}).join(""):
+    `<div class="empty">No products match. Raise the price limit or clear the stock filter.</div>`;
+}
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),1800)}
+function addToCart(sku,n=1){const x=vOf(sku);if(!x)return{ok:false,msg:"Unknown SKU "+sku};
+  const have=cart[sku]||0;if(have+n>x.v[4])return{ok:false,msg:`Only ${x.v[4]} in stock for ${x.p.t} (${x.v[1]}).`};
+  cart[sku]=have+n;drawCart();return{ok:true,msg:`Added ${x.p.t} (${x.v[1]}) to your cart.`}}
+function drawCart(){
+  const ks=Object.keys(cart);let tot=0;
+  $("#cartCount").textContent=ks.reduce((a,k)=>a+cart[k],0);
+  $("#cartBody").innerHTML=ks.length?ks.map(k=>{const{p,v}=vOf(k);tot+=v[3]*cart[k];
+    return `<div class="li"><div><strong>${p.t}</strong><div class="meta">${v[1]} · ${v[2]} · ${inr(v[3])}</div></div><div class="qty"><button data-q="${k}|-1" aria-label="Decrease">−</button>${cart[k]}<button data-q="${k}|1" aria-label="Increase">+</button></div></div>`}).join(""):`<div class="empty">Your cart is empty. Add something from the results.</div>`;
+  $("#total").textContent=inr(tot);$("#place").disabled=!ks.length;
+}
+function drawOrders(){$("#ordBody").innerHTML=orders.map(o=>`<div class="li" style="display:block"><div class="row" style="margin:0"><strong>${o.n}</strong><span class="meta">${o.status}</span></div><div class="meta">${o.items.join("<br>")}</div><div><strong>${inr(o.total)}</strong></div></div>`).join("")}
+function place(){
+  const ks=Object.keys(cart);for(const k of ks){const{p,v}=vOf(k);if(cart[k]>v[4]){toast(`${p.t} is short on stock`);return}}
+  let tot=0;const items=ks.map(k=>{const{p,v}=vOf(k);v[4]-=cart[k];tot+=v[3]*cart[k];return`${cart[k]}× ${p.t} (${k})`});
+  const n="ORD-"+nextOrd++;orders.unshift({n,status:"Confirmed",total:tot,items});cart={};drawCart();drawOrders();render();toast("Order "+n+" placed");open("ordD");
+}
+function open(id){document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));$("#"+id).classList.add("open");$("#scrim").classList.add("on")}
+function closeAll(){document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));$("#scrim").classList.remove("on")}
+
+const tools={
+  search_catalog:a=>search(a.query||"",{max:a.max,cat:a.category,stock:true}).slice(0,3),
+  get_product_details:a=>P.find(p=>p.id===a.id),
+  add_item_to_cart:a=>addToCart(a.sku,a.qty||1),
+  get_order_status:a=>orders.find(o=>o.n===a.order_number)||null};
+function say(t,c){const d=document.createElement("div");d.className=c;d.textContent=t;$("#log").appendChild(d);$("#log").scrollTop=1e9}
+function call(name,args){say(`tool: ${name}(${JSON.stringify(args)})`,"tool");return tools[name](args)}
+function ask(txt){
+  say(txt,"msg u");const l=txt.toLowerCase();
+  const on=txt.match(/ORD-\d+/i);
+  if(on||/order|track|status/.test(l)&&!/add/.test(l)){
+    if(!on){say("Share your order number, for example ORD-1042.","msg a");return}
+    const o=call("get_order_status",{order_number:on[0].toUpperCase()});
+    say(o?`${o.n} is ${o.status.toLowerCase()}. Total ${inr(o.total)}.\n${o.items.join("\n")}`:`I can’t find ${on[0].toUpperCase()} on your account.`,"msg a");return}
+  const r=call("search_catalog",{query:txt.replace(/add|to my cart|to cart|in [a-z0-9]+$/gi,"")});
+  if(/add|buy|put/.test(l)){
+    if(!r.length){say("I couldn’t find a matching product to add.","msg a");return}
+    const p=r[0].p,full=call("get_product_details",{id:p.id}),sz=(txt.match(/\b(?:in|size)\s+([a-z0-9]+)/i)||[])[1],
+    v=full.v.find(x=>sz&&x[1].toLowerCase()===sz.toLowerCase())||full.v.find(x=>x[4]>0);
+    const res=call("add_item_to_cart",{sku:v[0],qty:1});say(res.msg,"msg a");if(res.ok)toast("Added to cart");return}
+  if(!r.length){say("Nothing matches that. Try a different description or a higher budget.","msg a");return}
+  say("Here’s what fits, using live prices and stock:\n"+r.map(({p,vs})=>`• ${p.t} from ${inr(Math.min(...vs.map(v=>v[3])))} (${vs.reduce((a,v)=>a+v[4],0)} in stock). ${p.pros[0]}.`).join("\n")+"\nSay “add the first one” style requests by naming the product and size.","msg a");
+}
+
+[...new Set(P.map(p=>p.c))].forEach(c=>$("#cat").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+["breathable summer shirt under 1500","quiet gear for my desk","shoes for wide feet","something cold drinks stay icy"].forEach(s=>$("#chips").insertAdjacentHTML("beforeend",`<button class="chip" data-s="${s}">${s}</button>`));
+$("#go").onclick=render;
+$("#q").oninput=(()=>{let h;return()=>{clearTimeout(h);h=setTimeout(render,200)}})();
+$("#q").onkeydown=e=>{if(e.key==="Enter")render()};
+["#cat","#max","#stock"].forEach(s=>$(s).onchange=render);
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.s){$("#q").value=t.dataset.s;render()}
+  if(t.dataset.pv){const[a,b]=t.dataset.pv.split("|");pick[a]=b;render()}
+  if(t.dataset.add){const r=addToCart(t.dataset.add);toast(r.msg)}
+  if(t.dataset.q){const[k,d]=t.dataset.q.split("|");cart[k]+=+d;if(cart[k]<=0)delete cart[k];else if(cart[k]>vOf(k).v[4]){cart[k]--;toast("No more stock")}drawCart()}
+  if(t.dataset.ask)ask(t.dataset.ask);
+  if(t.hasAttribute("data-close"))closeAll()});
+$("#scrim").onclick=closeAll;$("#cartBtn").onclick=()=>open("cartD");$("#ordersBtn").onclick=()=>{drawOrders();open("ordD")};
+$("#aiBtn").onclick=()=>{open("aiD");if(!$("#log").children.length)say("Hi! I can search products, check live stock, add items to your cart, and track orders.","msg a")};
+$("#place").onclick=place;
+const send=()=>{const v=$("#ai").value.trim();if(v){$("#ai").value="";ask(v)}};
+$("#send").onclick=send;$("#ai").onkeydown=e=>{if(e.key==="Enter")send()};
+drawCart();drawOrders();render();
+</script>
+</body>
+</html>
